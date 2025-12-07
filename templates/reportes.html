@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Análisis y Reportes{% endblock %}
+
+{% block content %}
+<div class="container" style="text-align: center; margin-top: 2rem;">
+    <h1 style="font-family: 'Sansita One', cursive; font-size: 2rem; margin-bottom: 2rem;">
+        Análisis Financiero
+    </h1>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 2rem;">
+        
+        <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 45%; min-width: 300px;">
+            <h2 style="color: #333; margin-bottom: 1rem;">Ingresos vs Egresos</h2>
+            <canvas id="graficoBalance" 
+                    data-ingresos="{{ ingresos | default(0) }}" 
+                    data-egresos="{{ egresos | default(0) }}">
+            </canvas>
+        </div>
+
+        <div style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 45%; min-width: 300px;">
+            <h2 style="color: #333; margin-bottom: 1rem;">Categorías Más Usadas</h2>
+            <canvas id="graficoCategorias"
+                    data-nombres='{{ cat_nombres | tojson | safe }}'
+                    data-cantidades='{{ cat_cantidades | tojson | safe }}'>
+            </canvas>
+        </div>
+        
+    </div>
+
+    <div class="form-group" style="margin-top: 3rem;">
+        <a href="{{ url_for('index') }}" class="btn" style="text-decoration: none; background-color: #666;">Volver al Menú</a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        // --- GRÁFICO 1: Balance ---
+        const canvasBalance = document.getElementById('graficoBalance');
+        // Leemos los datos desde el HTML (dataset)
+        const valorIngresos = Number(canvasBalance.dataset.ingresos);
+        const valorEgresos = Number(canvasBalance.dataset.egresos);
+
+        new Chart(canvasBalance.getContext('2d'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Ingresos', 'Egresos'],
+                datasets: [{
+                    data: [valorIngresos, valorEgresos],
+                    backgroundColor: ['#2ecc71', '#e74c3c'], 
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        // --- GRÁFICO 2: Categorías ---
+        const canvasCat = document.getElementById('graficoCategorias');
+        // Parseamos el JSON que viene en los atributos
+        // Si no hay datos, usamos arrays vacíos para evitar errores
+        const catNombres = JSON.parse(canvasCat.dataset.nombres || '[]');
+        const catCantidades = JSON.parse(canvasCat.dataset.cantidades || '[]');
+
+        new Chart(canvasCat.getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: catNombres,
+                datasets: [{
+                    label: 'Cantidad de Transacciones',
+                    data: catCantidades,
+                    backgroundColor: '#3498db',
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: { beginAtZero: true, ticks: { stepSize: 1 } }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+    });
+</script>
+{% endblock %}

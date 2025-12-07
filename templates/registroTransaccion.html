@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}{% if transaccion %}Editar{% else %}Registrar{% endif %} Transacción{% endblock %}
+
+{% block content %}
+<div style="text-align: center; margin-top: 2rem;">
+    
+    <h1 style="font-family: 'Sansita One', cursive; font-size: 3rem; margin-bottom: 2rem;">
+        {% if transaccion %}Editar{% else %}Registrar{% endif %}<br>Transacción
+    </h1>
+    
+    <div class="registration-form" style="max-width: 400px; margin: 0 auto;">
+        <form method="POST" action="{% if transaccion %}{{ url_for('transaccion.editar', id=transaccion.id) }}{% else %}{{ url_for('transaccion.registrar') }}{% endif %}">
+            
+            <div class="form-group">
+                <select name="tipo" required style="border-radius: 50px; padding: 15px 20px; border: 1px solid #333; width: 100%;">
+                    <option value="" disabled {% if not transaccion %}selected{% endif %}>Tipo de Movimiento</option>
+                    <option value="Ingreso" {% if transaccion and transaccion.tipo == 'Ingreso' %}selected{% endif %}>Ingreso</option>
+                    <option value="Egreso" {% if transaccion and transaccion.tipo == 'Egreso' %}selected{% endif %}>Egreso</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <input type="number" step="0.01" name="monto" placeholder="Monto" required
+                       value="{{ transaccion.monto if transaccion }}"
+                       style="border-radius: 50px; padding: 15px 20px; border: 1px solid #333;">
+            </div>
+            
+            <div class="form-group">
+                <select name="categoria" required style="border-radius: 50px; padding: 15px 20px; border: 1px solid #333; width: 100%;">
+                    <option value="" disabled {% if not transaccion %}selected{% endif %}>Categoría</option>
+                    {% for cat in categorias %}
+                        <option value="{{ cat.nombre }}" 
+                            {% if transaccion and transaccion.categoria == cat.nombre %}selected{% endif %}>
+                            {{ cat.nombre }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <input type="text" name="descripcion" placeholder="Descripción"
+                       value="{{ transaccion.descripcion if transaccion else '' }}"
+                       style="border-radius: 50px; padding: 15px 20px; border: 1px solid #333;">
+            </div>
+
+            <div class="form-group">
+                <input type="date" name="fecha" required
+                       value="{{ transaccion.fecha if transaccion }}"
+                       style="border-radius: 50px; padding: 15px 20px; border: 1px solid #333; width: 100%;">
+                <small style="display:block; text-align:left; padding-left: 20px; color:#666;">Fecha</small>
+            </div>
+            
+            <div class="form-group" style="margin-top: 3rem;">
+                <button type="submit" class="btn" 
+                        style="border-radius: 50px; background-color: #008CBA; width: 100%; padding: 12px;">
+                    {% if transaccion %}Actualizar{% else %}Registrar{% endif %}
+                </button>
+            </div>
+            
+            <div class="form-group">
+                <a href="{{ url_for('transaccion.listar') }}" style="color: #666; text-decoration: none;">Cancelar</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+{% endblock %}

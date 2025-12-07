@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Listado de Categorías{% endblock %}
+
+{% block content %}
+<h1>Categorías</h1>
+
+{% if categorias %}
+<table class="medicamentos-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cat in categorias %}
+        <tr>
+            <td>{{ cat.id }}</td>
+            <td>{{ cat.nombre }}</td>
+            <td>
+                <a href="{{ url_for('categoria.editar', id=cat.id) }}" class="action-btn edit-btn">Editar</a>
+                <a href="{{ url_for('categoria.eliminar', id=cat.id) }}" class="action-btn delete-btn"
+                   onclick="return confirm('¿Eliminar esta categoría?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div class="btn-agregar">
+    <a href="{{ url_for('categoria.registrar') }}" class="btn-agregar agregar">+</a>
+</div>
+{% else %}
+<p style="display: flex; justify-content: center;">No hay categorías registradas</p>
+<div class="btn-agregar">
+    <a href="{{ url_for('categoria.registrar') }}" class="btn-agregar agregar">+</a>
+</div>
+{% endif %}
+{% endblock %}

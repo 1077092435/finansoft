@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Listado de Transacciones{% endblock %}
+
+{% block content %}
+<h1>Transacciones</h1>
+
+{% if transacciones %}
+<table class="medicamentos-table">
+    <thead>
+        <tr>
+            <th>Fecha</th>
+            <th>Tipo</th>
+            <th>Categoría</th>
+            <th>Monto</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for trx in transacciones %}
+        <tr>
+            <td>{{ trx.fecha }}</td>
+            <td>{{ trx.tipo }}</td>
+            <td>{{ trx.categoria }}</td>
+            <td>${{ trx.monto }}</td>
+            
+            <td>
+                <a href="{{ url_for('transaccion.editar', id=trx.id) }}" class="action-btn edit-btn">Editar</a>
+                <a href="{{ url_for('transaccion.eliminar', id=trx.id) }}" class="action-btn delete-btn"
+                    onclick="return confirm('¿Eliminar esta transacción?')">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div class="btn-agregar">
+    <a href="{{ url_for('transaccion.registrar') }}" class="btn-agregar agregar">+</a>
+</div>
+{% else %}
+<p style="display: flex; justify-content: center;">No hay transacciones registradas</p>
+<div class="btn-agregar">
+    <a href="{{ url_for('transaccion.registrar') }}" class="btn-agregar agregar">+</a>
+</div>
+{% endif %}
+{% endblock %}

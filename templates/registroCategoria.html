@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}{% if categoria %}Editar{% else %}Registrar{% endif %} Categoría{% endblock %}
+
+{% block content %}
+<div style="text-align: center; margin-top: 2rem;">
+    <h1 style="font-family: 'Sansita One', cursive; font-size: 3rem; margin-bottom: 3rem;">
+        {% if categoria %}Editar{% else %}Registro de{% endif %}<br>categorias
+    </h1>
+    
+    <div class="registration-form" style="max-width: 400px; margin: 0 auto;">
+        <form method="POST" action="{% if categoria %}{{ url_for('categoria.editar', id=categoria.id) }}{% else %}{{ url_for('categoria.registrar') }}{% endif %}">
+            
+            <div class="form-group">
+                <input type="text" id="nombre" name="nombre" 
+                       value="{{ categoria.nombre if categoria }}"
+                       placeholder="Nombre categoria" 
+                       required
+                       style="border-radius: 50px; padding: 15px 20px; border: 1px solid #333;">
+            </div>
+            
+            <div class="form-group" style="margin-top: 4rem;">
+                <button type="submit" class="btn" 
+                        style="border-radius: 50px; background-color: #008CBA; width: 100%; padding: 12px;">
+                    {% if categoria %}Actualizar{% else %}Registrar{% endif %}
+                </button>
+            </div>
+            
+            <div class="form-group">
+                <a href="{{ url_for('categoria.listar') }}" style="color: #666; text-decoration: none;">Cancelar</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+{% endblock %}

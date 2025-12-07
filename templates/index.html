@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>FinanSoft</h1>
+
+
+    <div class="management-menu">
+    <a href="{{ url_for('transaccion.listar') }}" class="management-card">
+        <img src="{{ url_for('static', filename='images/GestionarMedicamentos.png') }}" alt="Medicamentos">
+        <span>Registrar transacción</span>
+    </a>
+    
+    <a href="{{ url_for('reporte.dashboard') }}" class="management-card">
+        <img src="{{ url_for('static', filename='images/RegistroDeAplicacion.png') }}" alt="Registro">
+        <span>Análisis y Reportes</span>
+    </a>
+    
+    <a href="{{ url_for('categoria.listar') }}" class="management-card">
+        <img src="{{ url_for('static', filename='images/GestionarPacientes.png') }}" alt="Pacientes">
+        <span>Gestión de Categorías</span>
+    </a>
+
+</div>
+{% endblock %}
